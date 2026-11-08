@@ -27,7 +27,7 @@ window.addEventListener('error', function (e) {
   fatal(m);
 });
 /* Если основной скрипт не разобрался (файл Index вставлен не полностью или изменён при копировании) — показываем, где именно */
-var EXPECT = { len: 399289, lines: 2767, start: 418 };
+var EXPECT = { len: 404223, lines: 2783, start: 435 };
 function diagApp() {
   try {
     var el = document.getElementById('app-js'); if (!el) return 'Скрипт приложения не найден в Index.';
@@ -232,7 +232,24 @@ html[dir=rtl] .lib-a summary::before{transform:rotate(135deg)}
 html[dir=rtl] .lib-a[open] summary::before{transform:rotate(45deg)}
 .lib-a ol{margin:0 0 10px;padding-inline-start:22px;line-height:1.65}
 .lib-note{background:var(--amber-bg);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:13px}
-.lib-a .btn{margin-bottom:12px}   /* обязательная смена пароля — поверх экрана входа */
+.lib-a .btn{margin-bottom:12px}
+/* 3.6.2: зарисовки к статьям Библиотеки (цвета берутся из темы) */
+.lib-pic{margin:2px 0 12px;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--bg);max-width:440px}
+.lib-pic .lp-row{display:flex;align-items:center;gap:8px}
+.lib-pic .lp-pill{height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:var(--text);background:var(--surface)}
+.lib-pic .lp-hi{border:2px solid var(--orange);color:var(--forest)}
+.lib-pic .lp-cap{font-size:12px;color:var(--terra);font-weight:700;margin-top:6px}
+.lib-pic .lp-rail{width:26px;height:96px;border-radius:14px;background:var(--dark);border:1px solid var(--line2);display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:10px;flex:none}
+.lib-pic .lp-dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.45)}.lib-pic .lp-dot.on{background:var(--mint)}
+.lib-pic .lp-fly{border:1px solid var(--line2);border-radius:12px;background:var(--surface);padding:8px 10px;display:flex;flex-direction:column;gap:6px;min-width:150px}
+.lib-pic .lp-line{height:9px;border-radius:99px;background:var(--subtle)}.lib-pic .lp-line.on{background:var(--mint);width:70%}
+.lib-pic .lp-tower{display:flex;flex-direction:column;gap:3px;width:92px}
+.lib-pic .lp-tower b{font-size:11px;text-align:center;color:var(--text2)}
+.lib-pic .lp-up{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.lib-pic .lp-up i{height:26px;border-radius:5px;background:#5B8FC9}
+.lib-pic .lp-flat{height:11px;border-radius:5px;background:var(--orange)}
+.lib-pic .lp-chip{display:inline-flex;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;background:var(--subtle);color:var(--text2)}
+.lib-pic .lp-chip.w{background:var(--amber-bg);color:var(--amber-t)}
+.lib-new{display:inline-flex;padding:1px 8px;border-radius:99px;font-size:10.5px;font-weight:700;background:var(--forest-bg);color:var(--green-t)}   /* обязательная смена пароля — поверх экрана входа */
 .ann-new{background:var(--amber-bg)}
 .prog-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 @media (max-width:700px){.prog-grid{grid-template-columns:1fr 1fr!important}.prog-grid .tile .v{font-size:20px}}
@@ -2836,8 +2853,21 @@ const LIB_CATS = [
   ['admin', 'Сотрудники и настройки', 'الموظفون والإعدادات'],
   ['owner', 'Собственнику и Инженеру', 'للمالك والمهندس']
 ];
+/* 3.6.2: зарисовки к статьям — простые схемы из блоков, без картинок; pic: имя зарисовки в статье */
+const LIB_PICS = {
+  theme: ar => `<div class="lp-row"><span class="lp-pill" style="flex:1">${ar ? 'بحث…' : 'Поиск…'}</span><span class="lp-pill">${ar ? 'إنشاء' : 'Создать'}</span><span class="lp-pill lp-hi" style="padding:0 9px">${ic('moon')}</span><span class="lp-pill">RU / AR</span></div><div class="lp-cap" style="text-align:${ar ? 'left' : 'right'}">${ar ? '→ هذا الزر' : '← эта кнопка'}</div>`,
+  menu: ar => `<div class="lp-row" style="align-items:flex-start"><span class="lp-rail"><i class="lp-dot"></i><i class="lp-dot on"></i><i class="lp-dot"></i><i class="lp-dot"></i></span><span class="lp-fly"><span class="lp-line on"></span><span class="lp-line"></span><span class="lp-line"></span></span><span class="lp-cap" style="margin:0">${ar ? 'اضغط على أيقونة المجموعة — تظهر قائمة صفحاتها' : 'нажали значок группы — рядом её страницы'}</span></div>`,
+  tower: ar => { const t = n => `<div class="lp-tower"><b>${n}</b><div class="lp-up"><i></i><i></i><i></i><i></i></div><div class="lp-flat"></div><div class="lp-up"><i></i><i></i><i></i><i></i></div><div class="lp-flat"></div><div class="lp-up"><i></i><i></i><i></i><i></i></div></div>`; return `<div class="lp-row" style="gap:18px;align-items:flex-end">${t('VARNA')}${t('BRENDLY')}<span class="lp-cap" style="margin:0">${ar ? 'برج واحد = تشكيلة واحدة، وقد تكون فيه عدة ألوان' : 'одна башня — одна коллекция, цветов может быть несколько'}</span></div>`; },
+  shade: ar => `<div style="display:flex;flex-direction:column;gap:6px"><div class="lp-row"><b style="flex:1">VARNA №7 · 0000231</b><span class="lp-chip">157-26</span></div><div class="lp-row" style="background:var(--amber-bg);border-radius:8px;padding:2px 6px"><b style="flex:1">VARNA №7 · 0000107</b><span class="lp-chip w">103-26</span></div><div class="lp-row"><b style="flex:1">VARNA №7 · 0000236</b><span class="lp-chip">157-26</span></div></div><div class="lp-cap">${ar ? 'السطر الأصفر — رول من حاوية أخرى' : 'жёлтая строка — рулон из другого контейнера'}</div>`,
+};
 const LIB = [
   // ===== НАЧАЛО РАБОТЫ =====
+  {c: 'start', w: 'all', go: '', pic: 'theme', nw: '3.6.1',
+    ru: ['Тёмная тема: включить и выключить', ['Вверху справа, рядом с «RU / AR», нажмите кнопку с луной.', 'Экран станет тёмно-зелёным, а кнопка сменится на солнце.', 'Чтобы вернуть светлую тему, нажмите солнце.'], 'Выбор запоминается на этом телефоне или компьютере. Если тему не выбирали, система берёт настройку устройства и переключается вместе с ним. Накладные, отчёты и наклейки печатаются светлыми.'],
+    ar: ['الوضع الداكن: التشغيل والإيقاف', ['في الأعلى بجانب «RU / AR» اضغط الزر الذي عليه القمر.', 'تصبح الشاشة خضراء داكنة ويتحول الزر إلى شمس.', 'للعودة إلى الوضع الفاتح اضغط الشمس.'], 'يُحفظ الاختيار على هذا الهاتف أو الكمبيوتر. إذا لم تختر، يأخذ النظام إعداد الجهاز ويتغير معه. الفواتير والتقارير والملصقات تُطبع دائماً بالوضع الفاتح.']},
+  {c: 'start', w: 'all', go: '', pic: 'menu', nw: '3.6',
+    ru: ['Меню слева: как открыть раздел', ['Наведите на значок — появится подпись раздела.', 'Нажмите значок группы (например, «Склад») — рядом откроется список её страниц.', 'Стрелка внизу меню разворачивает его с подписями; нажмите ещё раз, чтобы снова сделать узким. Выбор запоминается.', 'На телефоне меню — тёмная капсула внизу экрана; её можно листать вбок.'], ''],
+    ar: ['القائمة الجانبية: كيف تفتح قسماً', ['مرّر المؤشر على الأيقونة — يظهر اسم القسم.', 'اضغط أيقونة المجموعة (مثل «المستودع») — تُفتح بجانبها قائمة صفحاتها.', 'السهم في أسفل القائمة يوسّعها مع الأسماء؛ اضغطه مرة أخرى لتضييقها. يُحفظ الاختيار.', 'على الهاتف القائمة شريط داكن في أسفل الشاشة ويمكن تمريره جانبياً.'], '']},
   {c: 'start', w: 'all', go: '',
     ru: ['Войти в систему', ['Откройте ссылку на приложение, которую дал администратор. Сохраните её в закладки или на главный экран телефона.', 'Введите логин и пароль → «Войти».', 'Если пароль простой (например «123»), система попросит придумать новый — без этого данные не откроются.', 'Если для вашей роли включён вход с кодом, в Telegram придёт 6-значный код — введите его.'], 'Таблица Google сотрудникам не нужна: вся работа — только через приложение.'],
     ar: ['تسجيل الدخول', ['افتح رابط التطبيق الذي أعطاك إياه المسؤول. احفظه في المفضلة أو على الشاشة الرئيسية للهاتف.', 'أدخل اسم المستخدم وكلمة المرور ← «دخول».', 'إذا كانت كلمة المرور بسيطة (مثل «123») سيطلب النظام كلمة جديدة — ولن تظهر البيانات قبل ذلك.', 'إذا كان الدخول بالرمز مفعّلاً لدورك سيصلك رمز من 6 أرقام في تيليجرام — أدخله.'], 'لا يحتاج الموظفون إلى جدول Google: كل العمل يتم عبر التطبيق فقط.']},
@@ -3016,9 +3046,12 @@ const LIB = [
   {c: 'owner', w: 'full', go: 'audit',
     ru: ['Кто что сделал: журнал', ['«Отчёты» → «Журнал»: последние 300 действий — кто, когда, что изменил.', 'Журнал только дописывается, удалить запись нельзя.']],
     ar: ['من فعل ماذا: السجل', ['«التقارير» ← «السجل»: آخر 300 إجراء — من ومتى وماذا غيّر.', 'السجل يُضاف إليه فقط ولا يمكن حذف أي قيد.']]},
-  {c: 'wh', w: 'ship', go: 'warehouse:ship',
+  {c: 'wh', w: 'ship', go: 'warehouse:ship', pic: 'shade',
     ru: ['Разные контейнеры при сборке (разнотон)', ['При сканировании рулона другого контейнера того же цвета появится «⚠ другой контейнер».', 'В блоке «Нужно по заказу» видно, сколько рулонов из какого контейнера, и сколько ещё есть на складе из основного.', 'Если разница заметна — замените рулоны другого контейнера: ✕ в списке «Отсканировано» и скан рулона из основного.', 'Подсказка «какие рулоны взять» предлагает рулоны по возможности из одного контейнера.'], 'Партии фабрики отличаются оттенком, поэтому один цвет лучше отгружать из одного контейнера.'],
     ar: ['حاويات مختلفة عند التجميع (اختلاف الدرجة)', ['عند مسح رول من حاوية أخرى لنفس اللون تظهر «⚠ حاوية أخرى».', 'في «المطلوب حسب الطلب» يظهر عدد الرولات من كل حاوية وكم بقي في المستودع من الحاوية الأساسية.', 'إذا كان الفرق واضحاً — استبدل رولات الحاوية الأخرى: ✕ في قائمة «تم المسح» ثم امسح رولاً من الحاوية الأساسية.', 'اقتراح «أي الرولات تأخذ» يقترح الرولات من حاوية واحدة قدر الإمكان.'], 'دفعات المصنع تختلف في الدرجة، لذا يُفضّل شحن اللون الواحد من حاوية واحدة.']},
+  {c: 'wh', w: 'all', go: '', pic: 'tower', nw: '3.6.2',
+    ru: ['Где лежит рулон: башни по коллекциям', ['Стеллажей на складе нет: рулоны стоят башнями на поддонах или на полу — 4 рулона вертикально, сверху 4 горизонтально накрест, и так вверх.', 'В одной башне только одна коллекция; цветов в ней может быть несколько.', 'Система называет коллекцию и контейнер (партию), а не место: «башни VARNA, взять из 157-26».', 'Нужный цвет ищите в башнях этой коллекции; берите рулоны сверху.'], 'Правило склада Rayes (решение 08.11.2026): полей «стеллаж», «ряд», «слева / справа» в системе нет.'],
+    ar: ['أين يوجد الرول: أبراج حسب التشكيلة', ['لا توجد رفوف في المستودع: الرولات مرصوصة أبراجاً على المنصات أو على الأرض — 4 رولات عمودياً، فوقها 4 أفقياً بالعرض، وهكذا إلى الأعلى.', 'في البرج الواحد تشكيلة واحدة فقط، وقد تكون فيه عدة ألوان.', 'يذكر النظام التشكيلة والحاوية (الدفعة) وليس المكان: «أبراج VARNA، خذ من 157-26».', 'ابحث عن اللون المطلوب في أبراج هذه التشكيلة وخذ الرولات من الأعلى.'], 'قاعدة مستودع Rayes (قرار 08.11.2026): لا توجد في النظام حقول «رف» أو «صف» أو «يسار / يمين».']},
   // ===== ИДЕИ И АНАЛИТИКА (3.5) =====
   {c: 'ideas', w: 'all', go: 'ideas',
     ru: ['Предложить идею по улучшению системы', ['Меню → «Идеи».', 'Выберите раздел и опишите, что сейчас мешает и как должно быть.', '«Отправить». Идею увидит Собственник.', 'Статус и ответ появятся в «Мои идеи»; если Telegram подключён в профиле, ответ придёт и туда.'], 'Одна идея — одно сообщение: так её проще обсудить и сделать.'],
@@ -3051,7 +3084,7 @@ function libBody(list, hit, L, ar, q) {
   const cats = LIB_CATS.map(([k, ru, a]) => ({k, name: ar ? a : ru, items: list.filter(x => x.c === k && hit(x))})).filter(c => c.items.length);
   if (!cats.length) return `<div class="card"><div class="empty">${ar ? 'لا شيء. جرّب كلمة أخرى.' : 'Ничего не найдено. Попробуйте другое слово.'}</div></div>`;
   return cats.map(c => `<div class="card"><div class="card-h"><h3>${esc(c.name)}</h3><span class="muted sm-t">${c.items.length}</span></div>
-    ${c.items.map(a => { const t = L(a); return `<details class="lib-a" ${q ? 'open' : ''}><summary>${esc(t[0])}</summary><ol>${t[1].map(s => `<li>${esc(s)}</li>`).join('')}</ol>${t[2] ? `<div class="lib-note">${esc(t[2])}</div>` : ''}${a.go ? `<button class="btn ghost sm" data-act="lib-go" data-go="${a.go}">${ar ? 'فتح' : 'Открыть'} →</button>` : ''}</details>`; }).join('')}</div>`).join('');
+    ${c.items.map(a => { const t = L(a); return `<details class="lib-a" ${q ? 'open' : ''}><summary>${esc(t[0])}${a.nw ? ` <span class="lib-new">${ar ? 'جديد' : 'новое'} · ${a.nw}</span>` : ''}</summary>${a.pic && LIB_PICS[a.pic] ? `<div class="lib-pic">${LIB_PICS[a.pic](ar)}</div>` : ''}<ol>${t[1].map(s => `<li>${esc(s)}</li>`).join('')}</ol>${t[2] ? `<div class="lib-note">${esc(t[2])}</div>` : ''}${a.go ? `<button class="btn ghost sm" data-act="lib-go" data-go="${a.go}">${ar ? 'فتح' : 'Открыть'} →</button>` : ''}</details>`; }).join('')}</div>`).join('');
 }
 A['lib-go'] = el => {
   const [p, tab] = el.dataset.go.split(':');
