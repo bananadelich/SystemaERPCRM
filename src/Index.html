@@ -47,11 +47,13 @@ window.addEventListener('unhandledrejection', function (e) { var r = e.reason; f
 </script>
 <style>
 :root{
-  --bg:#F6F4EE;--surface:#fff;--subtle:#EFECE4;--line:#E3DFD3;--line2:#CFC9BA;
-  --text:#18181B;--text2:#44403C;--muted:#615C52;
-  --forest:#2E5A4C;--forest-bg:#DCEBE4;--terra:#9E3B24;--terra-bg:#F8E3DC;--amber:#F2D06B;--amber-bg:#FDF1C9;--amber-t:#7A4A06;--blue-bg:#E3E8FA;--blue-t:#27408B;--dark:#1E2022;
-  --r:14px;--r-sm:10px;--sh:0 1px 2px rgba(24,24,27,.05),0 6px 18px -8px rgba(24,24,27,.10);--sh-f:0 24px 50px -12px rgba(0,0,0,.28);
-  --side:236px;
+  /* 3.6: палитра «Rayes Green» — тёмно-зелёный, мята, персик, мягкий градиент фона */
+  --bg:#EEF3EF;--surface:rgba(255,255,255,.88);--subtle:rgba(16,35,31,.055);--line:rgba(16,35,31,.09);--line2:rgba(16,35,31,.17);
+  --text:#10231F;--text2:#34504A;--muted:#667B75;
+  --forest:#1F7A63;--forest-bg:#D9F2E8;--terra:#C9532B;--terra-bg:#FBE3D7;--amber:#F2B544;--amber-bg:#FDF0D2;--amber-t:#7A4A06;--blue-bg:#DDE9F5;--blue-t:#2B4F7A;--dark:#0F2A24;
+  --ink:#12332C;--mint:#A7EBD0;--mint-2:#D3F4E6;--peach:#F7C7AC;--peach-2:#FCE5D7;--lime:#DCEFC4;--sky:#D2E3F3;--sand:#F2E7D4;--orange:#F2A06B;
+  --r:18px;--r-sm:12px;--sh:0 1px 2px rgba(16,35,31,.04),0 12px 30px -16px rgba(16,35,31,.24);--sh-f:0 28px 60px -18px rgba(16,35,31,.38);
+  --side:236px;--rail:64px;--gap:14px;--navw:var(--rail);
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -75,7 +77,7 @@ svg.ic{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;str
 /* LAYOUT */
 #sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--side);background:var(--surface);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:4px;z-index:800}
 #main{margin-left:var(--side);min-height:100vh}
-#topbar{position:sticky;top:0;z-index:700;background:rgba(246,244,238,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 28px;display:flex;align-items:center;gap:10px}
+#topbar{position:sticky;top:0;z-index:700;background:rgba(238,243,239,.62);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 28px;display:flex;align-items:center;gap:10px}
 #view{padding:22px 28px 90px;max-width:1500px;margin:0 auto}
 .nav-i{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;border:0;background:transparent;color:var(--text2);font-weight:600;cursor:pointer;text-align:left;width:100%;position:relative}
 .nav-i:hover{background:var(--subtle)}
@@ -124,7 +126,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}
 th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 th{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:700;background:var(--bg);white-space:nowrap;position:sticky;top:0}
 th.sort{cursor:pointer}
-tbody tr:hover td{background:rgba(239,236,228,.5)}
+tbody tr:hover td{background:rgba(167,235,208,.16)}
 tr.click{cursor:pointer}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .pos{color:var(--forest);font-weight:700}.neg{color:var(--terra);font-weight:700}
@@ -175,7 +177,7 @@ html[dir=rtl] .scan-in{direction:ltr;text-align:right}
 body.role-wh .search-fake,body.role-wh [data-act="menu-new"]{display:none}
 .scan-in{font-size:22px;padding:14px 18px;border:2px solid var(--forest);border-radius:14px;width:100%;background:#fff}
 .scan-in.flash-ok{animation:fok .5s}.scan-in.flash-bad{animation:fbad .6s}
-@keyframes fok{0%{background:#CFE3DC}100%{background:#fff}}@keyframes fbad{0%{background:#F4C7BB}100%{background:#fff}}
+@keyframes fok{0%{background:#D3F4E6}100%{background:#fff}}@keyframes fbad{0%{background:#F4C7BB}100%{background:#fff}}
 .scan-msg{min-height:24px;margin-top:8px;font-weight:700}.scan-msg.ok{color:var(--forest)}.scan-msg.bad{color:var(--terra);font-size:15px}
 .qcard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
 .reqrow{padding:8px 0;border-bottom:1px solid var(--line)}.reqrow:last-child{border-bottom:0}
@@ -223,6 +225,105 @@ html[dir=rtl] .lib-a[open] summary::before{transform:rotate(45deg)}
 .ann-new{background:var(--amber-bg)}
 .prog-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 @media (max-width:700px){.prog-grid{grid-template-columns:1fr 1fr!important}.prog-grid .tile .v{font-size:20px}}
+
+/* ===== 3.6: тема «Rayes Green» (по видео владельца 08.11.2026): меню-облако слева, стекло, мята и персик ===== */
+body{background:radial-gradient(1100px 680px at 0% 0%,#CBEBDC 0%,rgba(203,235,220,0) 62%),radial-gradient(900px 700px at 100% 8%,#F6E6D8 0%,rgba(246,230,216,0) 60%),radial-gradient(1000px 620px at 45% 105%,#D9E6EE 0%,rgba(217,230,238,0) 65%),#EEF3EF;background-attachment:fixed}
+#login{background:radial-gradient(900px 600px at 0% 0%,#CBEBDC 0%,rgba(203,235,220,0) 62%),radial-gradient(800px 600px at 100% 10%,#F6E6D8 0%,rgba(246,230,216,0) 60%),#EEF3EF}
+.login-box{background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.8)}
+/* меню-облако */
+body.rail{--navw:var(--rail)} body:not(.rail){--navw:var(--side)}
+#sidebar{top:var(--gap);bottom:var(--gap);left:var(--gap);width:var(--navw);background:var(--dark);border:0;border-radius:32px;padding:14px 10px;color:#fff;box-shadow:0 22px 44px -20px rgba(15,42,36,.6);gap:6px;transition:width .18s}
+#main{margin-left:calc(var(--navw) + var(--gap) * 2)}
+#sidebar .brand{padding:2px 4px 12px!important;display:flex;align-items:center;gap:10px}
+#sidebar .brand-logo{width:38px;height:38px;border-radius:12px;background-color:#fff;background-size:30px;background-position:center;background-repeat:no-repeat}
+#sidebar .brand-name{color:#fff;font-weight:800;font-size:17px}
+#sidebar .nav-i{color:rgba(255,255,255,.74);border-radius:14px}
+#sidebar .nav-i:hover{background:rgba(255,255,255,.08);color:#fff}
+#sidebar .nav-i.on,#sidebar .nav-s.on{background:var(--mint);color:var(--ink)}
+#sidebar .nav-gh.has-on{color:#fff}
+#sidebar .nav-i .cnt,#sidebar .nav-s .cnt{background:var(--orange);color:var(--ink)}
+#sidebar .nav-sub{border-left-color:rgba(255,255,255,.14)}
+#sidebar .nav-s{color:rgba(255,255,255,.7)}
+#sidebar .nav-s:hover{background:rgba(255,255,255,.08);color:#fff}
+#sidebar .side-user{border-top-color:rgba(255,255,255,.12)}
+#sidebar .side-user .muted{color:rgba(255,255,255,.55)}
+#sidebar .avatar{background:var(--mint);color:var(--ink)}
+#sidebar .btn.ghost{background:transparent;border-color:rgba(255,255,255,.2);color:#fff}
+#sidebar .btn.ghost:hover{background:rgba(255,255,255,.1)}
+.nav-mode .ic{transform:rotate(180deg)}
+body.rail .nav-mode .ic{transform:none}
+/* узкое меню: только значки, подписи — подсказкой */
+body.rail #sidebar{overflow:visible;align-items:center;padding:14px 0}
+body.rail #sidebar .brand{padding:0 0 10px!important}
+body.rail #sidebar .brand-name,body.rail #sidebar .nav-i>span:not(.cnt),body.rail #sidebar .nav-gh .chev,body.rail #sidebar .nav-sub,body.rail #sidebar .side-user .grow{display:none!important}
+body.rail #sidebar .nav-g{align-items:center}
+body.rail #sidebar .nav-i{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;flex:none}
+body.rail #sidebar .nav-i.on,body.rail #sidebar .nav-gh.has-on,body.rail #sidebar .nav-gh.fly-open{background:var(--mint);color:var(--ink);box-shadow:0 0 0 5px rgba(167,235,208,.15)}
+body.rail #sidebar .nav-i.on::before,body.rail #sidebar .nav-gh.has-on::before{content:"";position:absolute;right:-16px;top:50%;width:8px;height:16px;margin-top:-8px;border-radius:0 8px 8px 0;background:var(--dark)}
+body.rail #sidebar .nav-i .cnt{position:absolute;top:-3px;right:-5px;min-width:18px;padding:1px 5px;font-size:10px;line-height:15px;text-align:center}
+body.rail #sidebar .nav-i[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:calc(100% + 16px);top:50%;transform:translateY(-50%);background:var(--dark);color:#fff;font-size:12px;font-weight:600;padding:6px 11px;border-radius:9px;white-space:nowrap;box-shadow:var(--sh-f);pointer-events:none;z-index:5}
+body.rail #sidebar .side-user{flex-direction:column;gap:8px;padding-top:10px;width:44px}
+body.rail #sidebar .side-user .btn{width:36px;height:36px;padding:0;border-radius:50%}
+/* всплывающий список группы */
+.nav-fly{position:fixed;z-index:900;min-width:220px;max-width:280px;max-height:80vh;overflow-y:auto;background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:var(--sh-f);padding:10px;display:flex;flex-direction:column;gap:2px}
+.nav-fly-h{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:4px 10px 6px}
+.nav-fly .nav-s{color:var(--text2)}
+.nav-fly .nav-s:hover{background:var(--mint-2)}
+.nav-fly .nav-s.on{background:var(--ink);color:#fff}
+.nav-fly .nav-s .cnt{background:var(--orange);color:var(--ink)}
+/* верхняя панель, карточки, вкладки */
+#topbar{border-bottom:0;background:rgba(238,243,239,.55)}
+.search-fake{background:rgba(255,255,255,.75);border-color:rgba(255,255,255,.9);box-shadow:var(--sh)}
+.card,.tile{border:1px solid rgba(255,255,255,.75);backdrop-filter:saturate(1.1)}
+.btn{background:var(--ink)}
+.btn.ghost{background:rgba(255,255,255,.8);border-color:var(--line2)}
+.btn.ghost:hover{background:#fff}
+.tabs{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.85)}
+.tab.on,.nav-s.on{background:var(--ink)}
+th{background:#F3F7F4}
+input,select,textarea{border-color:var(--line2)}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(47,160,127,.3)}
+.bar{background:rgba(16,35,31,.07)}
+.bar>i{background:linear-gradient(90deg,#2FA07F,#7FD9B6)}
+.b-green{color:#16634F}
+.tile.alert{border-color:#F3C2AA;background:#FFF4EE}
+.modal{border-radius:22px}
+.qcard,.orow{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.85)}
+/* канбан: цвета колонок как в конце видео */
+.kanban{gap:14px}
+.kcol{--kc:#E6ECE9;background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:10px;gap:10px}
+.kcol.over{outline:2px dashed var(--forest)}
+.kcol-h{padding:2px 2px 4px}
+.kchip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:var(--kc);color:var(--ink);font-weight:800}
+.kchip small{font-weight:600;opacity:.7}
+.kcnt{display:inline-flex;min-width:24px;justify-content:center;padding:2px 8px;border-radius:99px;background:var(--ink);color:#fff;font-size:11px;font-weight:700}
+.kcnt.zero{background:rgba(16,35,31,.12);color:var(--text2)}
+.kcard{padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.9)!important;border-radius:18px;background:#fff;box-shadow:var(--sh)}
+.kcard.debt{background:#fff}
+.kc-top{background:var(--kc);padding:12px;display:flex;align-items:center;gap:10px;position:relative}
+.kc-ico{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.88);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:var(--ink);flex:none}
+.kc-name{font-weight:800;color:var(--ink);line-height:1.2}
+.kc-tag{margin-left:auto;align-self:flex-start;background:var(--ink);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.kcard.debt .kc-tag{background:var(--terra)}
+.kc-body{padding:10px 12px 12px}
+html[dir=rtl] .kc-tag{margin-left:0;margin-right:auto}
+.search-fake>span:not(#ic-search){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media(max-width:900px){.search-fake kbd{display:none}}
+/* RTL: меню справа */
+html[dir=rtl] #sidebar{left:auto;right:var(--gap);border-left:0}
+html[dir=rtl] #main{margin-left:0;margin-right:calc(var(--navw) + var(--gap) * 2)}
+html[dir=rtl] body.rail #sidebar .nav-i.on::before,html[dir=rtl] body.rail #sidebar .nav-gh.has-on::before{right:auto;left:-16px;border-radius:8px 0 0 8px}
+html[dir=rtl] body.rail #sidebar .nav-i[data-tip]:hover::after{left:auto;right:calc(100% + 16px)}
+html[dir=rtl] body.rail #sidebar .nav-i .cnt{right:auto;left:-5px}
+html[dir=rtl] .nav-mode .ic{transform:none} html[dir=rtl] body.rail .nav-mode .ic{transform:rotate(180deg)}
+/* телефон: нижняя панель — тёмная капсула */
+@media(max-width:900px){
+  #main,html[dir=rtl] #main{margin-left:0;margin-right:0}
+  #bottomnav{left:10px;right:10px;bottom:10px;border-radius:26px;background:var(--dark);border:0;box-shadow:0 18px 40px -16px rgba(15,42,36,.6);padding:6px}
+  #bottomnav button{color:rgba(255,255,255,.7);border-radius:18px}
+  #bottomnav button.on{background:var(--mint);color:var(--ink)}
+  .nav-fly{display:none}
+}
 </style>
 </head>
 <body>
@@ -230,7 +331,7 @@ html[dir=rtl] .lib-a[open] summary::before{transform:rotate(45deg)}
 <div id="login">
   <form class="login-box" id="login-form" autocomplete="on">
     <span class="brand-logo login-logo" role="img" aria-label="Rayes"></span>
-    <div style="text-align:center;margin-bottom:18px"><div style="font-weight:800;font-size:24px;letter-spacing:.02em">Rayes</div><div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#E27C3A">Sofa Fabrics</div><p class="muted" style="margin:10px 0 0">Systema — вход под своей учётной записью</p></div>
+    <div style="text-align:center;margin-bottom:18px"><div style="font-weight:800;font-size:24px;letter-spacing:.02em">Rayes</div><p class="muted" style="margin:10px 0 0">Systema — вход под своей учётной записью</p></div>
     <div id="login-err" class="badge b-red" style="display:none;margin-bottom:12px;white-space:normal"></div>
     <div style="margin-bottom:12px"><label>Логин</label><input id="login-input" autocomplete="username" required></div>
     <div style="margin-bottom:18px"><label>Пароль</label><input id="password-input" type="password" autocomplete="current-password" required></div>
@@ -317,6 +418,7 @@ Object.assign(AR_DICT, {"ссылка действует 30 минут.": "ال�
 Object.assign(AR_DICT, {"смените пароль": "غيّر كلمة المرور", "ваш пароль слишком простой. чтобы продолжить, задайте новый: минимум 6 символов, не «123456» и не «qwerty». никому его не сообщайте.": "كلمة المرور بسيطة جداً. للمتابعة اختر كلمة جديدة: 6 أحرف على الأقل، ليست «123456» ولا «qwerty». لا تخبر بها أحداً.", "новый пароль": "كلمة المرور الجديدة", "повторите новый пароль": "أعد كتابة كلمة المرور الجديدة", "сохранить пароль": "حفظ كلمة المرور", "пароли не совпадают.": "كلمتا المرور غير متطابقتين.", "✅ пароль изменён": "✅ تم تغيير كلمة المرور", "сначала смените пароль.": "غيّر كلمة المرور أولاً.", "слишком простой пароль (123456, 111111, qwerty и т.п.). придумайте другой.": "كلمة مرور بسيطة جداً (123456، 111111، qwerty وما شابه). اختر كلمة أخرى.", "новый пароль должен отличаться от текущего.": "يجب أن تختلف كلمة المرور الجديدة عن الحالية.", "новый пароль — минимум 6 символов.": "كلمة المرور الجديدة: 6 أحرف على الأقل.", "текущий пароль неверен.": "كلمة المرور الحالية غير صحيحة.", "🔒 система временно закрыта": "🔒 النظام مغلق مؤقتاً", "дождитесь открытия и войдите заново.": "انتظر حتى يُفتح النظام ثم سجّل الدخول من جديد.", "причина": "السبب", "сеанс завершён. войдите заново.": "انتهت الجلسة. سجّل الدخول من جديد.", "ваш доступ закрыт. обратитесь к администратору.": "تم إغلاق وصولك. راجع المسؤول.", "неверный пароль. вход для этого логина закрыт на 15 минут.": "كلمة مرور خاطئة. الدخول بهذا الاسم مغلق لمدة 15 دقيقة.", "слишком много неудачных попыток. вход для этого логина закрыт на 15 минут.": "محاولات فاشلة كثيرة. الدخول بهذا الاسم مغلق لمدة 15 دقيقة.", "система закрыта для сотрудников с": "النظام مغلق أمام الموظفين منذ", "🔓 открыть систему": "🔓 فتح النظام", "открыть систему": "فتح النظام", "🔒 закрыть систему для всех": "🔒 إغلاق النظام أمام الجميع", "закрыть систему для всех": "إغلاق النظام أمام الجميع", "закрыть систему?": "إغلاق النظام؟", "закрыть систему": "إغلاق النظام", "доступ сотрудников": "وصول الموظفين", "система открыта.": "النظام مفتوح.", "система": "النظام", "🔒 система закрыта": "🔒 النظام مغلق", "сотрудники не могут войти. собственник и инженер работают как обычно.": "لا يستطيع الموظفون الدخول. المالك والمهندس يعملان كالمعتاد.", "после открытия все сотрудники и вы сами входите заново.": "بعد الفتح يسجّل جميع الموظفين وأنت أيضاً الدخول من جديد.", "кнопка ниже сразу закрывает систему для всех сотрудников: вход запрещён, любое действие отклоняется, открытые экраны закрываются в течение минуты, данные с них стираются. собственник и инженер остаются внутри. запасной путь — меню таблицы «⚙️ systema».": "الزر أدناه يغلق النظام فوراً أمام جميع الموظفين: يُمنع الدخول، ويُرفض أي إجراء، وتُغلق الشاشات المفتوحة خلال دقيقة وتُمسح بياناتها. المالك والمهندس يبقيان داخل النظام. الطريق الاحتياطي: قائمة الجدول «⚙️ Systema».", "причина — её увидят сотрудники на экране входа (можно оставить пустой)": "السبب — سيراه الموظفون في شاشة الدخول (يمكن تركه فارغاً)", "все сотрудники будут отключены в течение минуты. вы и инженер остаётесь внутри.": "سيتم فصل جميع الموظفين خلال دقيقة. أنت والمهندس تبقيان داخل النظام.", "сотрудники снова смогут входить. все сеансы сбрасываются — каждый, включая инженера, входит заново.": "سيتمكن الموظفون من الدخول مجدداً. تُلغى جميع الجلسات — الجميع، بما فيهم المهندس، يسجّلون الدخول من جديد.", "🔒 система закрыта. открытые экраны сотрудников закроются в течение минуты.": "🔒 تم إغلاق النظام. ستُغلق شاشات الموظفين المفتوحة خلال دقيقة.", "🔓 система открыта. все сотрудники входят заново.": "🔓 تم فتح النظام. يسجّل جميع الموظفين الدخول من جديد.", "открыть": "فتح", "telegram-бот компании": "بوت تيليجرام الخاص بالشركة", "подключён": "متصل", "каждый сотрудник подключает свой telegram в «мой профиль» → «подключить telegram».": "كل موظف يربط حسابه في تيليجرام من «ملفي» ← «ربط تيليجرام».", "приходят: резерв истекает завтра или снят, заказ отменён складом, оплата подтверждена, утренняя сводка звонков (07:00), объявления.": "تصل الإشعارات: انتهاء الحجز غداً أو إلغاؤه، إلغاء الطلب من المستودع، تأكيد الدفعة، ملخص مكالمات الصباح (07:00)، الإعلانات.", "заменить токен": "استبدال الرمز", "отключить бота": "إيقاف البوت", "вставить токен бота": "إدخال رمز البوت", "в telegram найдите": "في تيليجرام ابحث عن", "и отправьте ему": "وأرسل له", "имя бота: «rayes systema». адрес: например": "اسم البوت: «Rayes Systema». العنوان مثلاً:", "(должен заканчиваться на bot).": "(يجب أن ينتهي بـ bot).", "botfather пришлёт токен вида": "سيرسل BotFather رمزاً بالشكل", "— нажмите кнопку ниже и вставьте его.": "— اضغط الزر أدناه وألصقه.", "токен никому не показывайте: он хранится в скрипте, не в таблице.": "لا تُظهر الرمز لأحد: يُحفظ في السكربت وليس في الجدول.", "токен telegram-бота": "رمز بوت تيليجرام", "вставьте токен от @botfather (1234567890:aah…)": "ألصق الرمز من ‎@BotFather (1234567890:AAH…)", "уведомления в telegram перестанут приходить всем сотрудникам. привязки сохранятся — после подключения нового токена того же бота всё заработает снова.": "ستتوقف إشعارات تيليجرام عن جميع الموظفين. يبقى الربط محفوظاً، وعند إدخال رمز البوت نفسه يعود كل شيء للعمل.", "telegram-уведомления": "إشعارات تيليجرام", "бот компании ещё не подключён — это делает собственник или инженер в «настройки» → «система».": "لم يُربط بوت الشركة بعد — يقوم بذلك المالك أو المهندس من «الإعدادات» ← «النظام».", "напоминания приходят вам в telegram от": "تصلك التذكيرات في تيليجرام من", "резерв истекает, оплата подтверждена, звонки на сегодня, объявления — сразу в ваш telegram.": "انتهاء الحجز، تأكيد الدفعة، مكالمات اليوم، الإعلانات — مباشرة إلى تيليجرام.", "нажмите «подключить telegram» — откроется бот": "اضغط «ربط تيليجرام» — سيفتح البوت", "в боте нажмите": "في البوت اضغط", "«старт»": "«ابدأ»", "(start).": "(Start).", "вернитесь сюда и нажмите «готово, проверить».": "عد إلى هنا واضغط «تم، تحقق».", "подключить telegram": "ربط تيليجرام", "готово, проверить": "تم، تحقق", "отключить telegram": "إيقاف تيليجرام", "уведомления перестанут приходить вам в telegram.": "لن تصلك الإشعارات في تيليجرام بعد الآن.", "нажмите «старт» в боте, затем «готово, проверить»": "اضغط «ابدأ» في البوت، ثم «تم، تحقق»", "✅ telegram подключён": "✅ تم ربط تيليجرام", "пока не вижу. откройте бота, нажмите «старт» и проверьте ещё раз.": "لم يتم الربط بعد. افتح البوت واضغط «ابدأ» ثم تحقق مرة أخرى.", "отправлено — проверьте telegram": "تم الإرسال — تحقق من تيليجرام", "telegram отключён": "تم إيقاف تيليجرام", "отключить": "إيقاف", "📢 объявления": "📢 الإعلانات", "объявления": "الإعلانات", "объявление": "إعلان", "новых:": "جديدة:", "важно": "مهم", "прочитали": "قرأه", "прочитано": "تمت القراءة", "прочитал": "قرأت", "объявлений нет": "لا توجد إعلانات", "снять объявление": "إزالة الإعلان", "объявление исчезнет у всех сотрудников.": "سيختفي الإعلان عند جميع الموظفين.", "снять": "إزالة", "кто прочитал": "من قرأ", "не прочитал": "لم يقرأ", "новое объявление": "إعلان جديد", "например: с понедельника новые цены на бархат топ": "مثلاً: أسعار جديدة لـ Бархат Топ من يوم الاثنين", "показывать до (необязательно)": "يُعرض حتى (اختياري)", "важное": "مهم", "отправить в telegram тем, кто подключил": "إرسال عبر تيليجرام لمن ربط حسابه", "(бот не подключён)": "(البوت غير مربوط)", "опубликовать": "نشر", "📢 объявление опубликовано": "📢 تم نشر الإعلان", "в telegram отправлено:": "أُرسل عبر تيليجرام:", "объявление снято": "تمت إزالة الإعلان", "напишите текст объявления.": "اكتب نص الإعلان.", "мой месяц": "شهري", "прошло": "مضى", "месяца": "من الشهر", "отгружено": "تم الشحن", "идёте с опережением графика": "أنت متقدم على الجدول", "отстаёте от графика: для плана нужно": "أنت متأخر عن الجدول: لتحقيق الخطة تحتاج", "до конца месяца": "حتى نهاية الشهر", "личный план не задан — его ставит администратор. отгружено в этом месяце:": "لم تُحدَّد خطة شخصية — يحددها المسؤول. تم الشحن هذا الشهر:", "отгрузок": "عمليات الشحن", "оплаты от моих клиентов": "مدفوعات عملائي", "не подтверждено": "غير مؤكد", "звонков / встреч": "مكالمات / لقاءات", "новых клиентов": "عملاء جدد", "в резерве:": "محجوز:", "прошлый месяц: отгружено": "الشهر الماضي: تم الشحن", "план $/мес": "الخطة $/شهر", "не задан": "غير محدد", "доступ": "الوصول", "закрыт": "مغلق", "закрыть доступ": "إغلاق الوصول", "открыть доступ": "فتح الوصول", "личный план менеджера, $ в месяц (отгрузки)": "الخطة الشخصية للمدير، $ شهرياً (الشحنات)", "новый пароль (минимум 6 символов, не 123456 / qwerty; оставьте пустым, чтобы не менять)": "كلمة مرور جديدة (6 أحرف على الأقل، ليست 123456 / qwerty؛ اتركها فارغة لعدم التغيير)", "больше не сможет войти. если он сейчас в системе, его экран закроется в течение минуты. данные и история сохраняются.": "لن يتمكن من الدخول بعد الآن. إذا كان داخل النظام الآن فستُغلق شاشته خلال دقيقة. تبقى البيانات والسجل محفوظة.", "снова сможет входить со своим паролем.": "سيتمكن من الدخول مجدداً بكلمة مروره.", "нельзя закрыть доступ самому себе.": "لا يمكنك إغلاق وصولك بنفسك.", "не удалось загрузить данные:": "تعذر تحميل البيانات:"});   // 3.2: закрытие системы, пароль, объявления, прогресс, Telegram
 Object.assign(AR_DICT, {"идеи": "الأفكار", "идеи по улучшению": "أفكار للتحسين", "идеи сотрудников: прочитайте, поставьте статус и ответьте автору. ответ он увидит здесь и в telegram.": "أفكار الموظفين: اقرأها، حدّد الحالة ورُدّ على صاحبها. سيرى الرد هنا وفي تيليجرام.", "предложите, что улучшить в системе. собственник прочитает и ответит здесь.": "اقترح ما يمكن تحسينه في النظام. سيقرأ المالك ويرد هنا.", "предложить идею": "اقترح فكرة", "раздел": "القسم", "что улучшить и зачем": "ماذا نحسّن ولماذا", "отправить": "إرسال", "ответ придёт сюда и в telegram.": "سيصل الرد هنا وفي تيليجرام.", "ответ появится в «мои идеи».": "سيظهر الرد في «أفكاري».", "мои идеи": "أفكاري", "новый ответ": "رد جديد", "ответ": "الرد", "статус изменил": "غيّر الحالة", "ждёт ответа": "بانتظار الرد", "вы ещё не предлагали идей": "لم تقترح أي فكرة بعد", "открытые": "المفتوحة", "новые идеи": "الأفكار الجديدة", "рассматриваем": "قيد الدراسة", "принятые": "المقبولة", "сделано": "تم التنفيذ", "отклонённые": "المرفوضة", "все идеи": "كل الأفكار", "новая": "جديدة", "принята": "مقبولة", "отклонена": "مرفوضة", "скопировать список для обсуждения": "نسخ القائمة للمناقشة", "в этом списке идей нет": "لا توجد أفكار في هذه القائمة", "ответ автору — он увидит его в системе и в telegram": "الرد على صاحب الفكرة — سيراه في النظام وفي تيليجرام", "заметка для себя — автор её не видит": "ملاحظة لنفسك — لا يراها صاحب الفكرة", "автор ещё не читал": "لم يقرأه صاحب الفكرة بعد", "автор прочитал": "قرأه صاحب الفكرة", "мои идеи и новая идея": "أفكاري وفكرة جديدة", "заказы и отгрузки": "الطلبات والشحن", "оплаты и долги": "الدفعات والديون", "отчёты и аналитика": "التقارير والتحليلات", "удобство и интерфейс": "سهولة الاستخدام والواجهة", "клиенты и звонки": "العملاء والمكالمات", "другое": "أخرى", "спасибо! идея отправлена собственнику.": "شكراً! تم إرسال الفكرة إلى المالك.", "ответ сохранён": "تم حفظ الرد", "автору отправлено в telegram": "أُرسل إلى صاحب الفكرة في تيليجرام", "заметка сохранена": "تم حفظ الملاحظة", "опишите идею хотя бы одним предложением": "صف الفكرة بجملة واحدة على الأقل", "скопировано идей": "تم نسخ الأفكار", "вставьте текст в чат с claude": "الصق النص في المحادثة مع Claude", "не получилось скопировать — выделите текст идей вручную": "تعذّر النسخ — حدّد نص الأفكار يدوياً", "анализ продаж тканей": "تحليل مبيعات الأقمشة", "анализ продаж": "تحليل المبيعات", "анализ клиентов": "تحليل العملاء", "юнит-экономика": "اقتصاديات الوحدة", "коллекции, цвета, abc, прайсы, склад и упущенный спрос": "المجموعات والألوان وABC وقوائم الأسعار والمستودع والطلب الفائت", "выручка, маржа, план, динамика, сделки и менеджеры": "الإيرادات والهامش والخطة والديناميكية والصفقات والمندوبون", "покупатели, воронка, rfm, города, топ клиентов и долги": "المشترون والقمع وRFM والمدن وأفضل العملاء والديون", "сколько зарабатываем с метра, рулона, заказа и клиента; точка безубыточности": "كم نربح من المتر والرول والطلب والعميل؛ نقطة التعادل", "продано тканей": "الأقمشة المباعة", "маржа по тканям": "هامش الأقمشة", "коллекций в продаже": "المجموعات المباعة", "группа a": "المجموعة A", "дают 80% выручки": "تحقق 80% من الإيرادات", "покупателей за период": "المشترون خلال الفترة", "всего клиентов в базе": "إجمالي العملاء في القاعدة", "доля клиентов, купивших хотя бы раз": "نسبة العملاء الذين اشتروا مرة واحدة على الأقل", "доля покупателей с 2+ заказами": "نسبة المشترين الذين لديهم طلبان أو أكثر", "допущения": "الافتراضات", "пока в системе нет учёта расходов, впишите оценку. когда появится модуль расходов, эти цифры будут браться из него.": "إلى أن يُضاف تسجيل المصاريف إلى النظام، أدخل تقديراً. عند إضافة وحدة المصاريف ستؤخذ هذه الأرقام منها.", "процент менеджера с выручки, %": "نسبة المندوب من الإيرادات، %", "доставка до клиента и упаковка, $ за п.м.": "التوصيل إلى العميل والتغليف، $ لكل م", "постоянные расходы в месяц, $": "المصاريف الثابتة شهرياً، $", "аренда склада и офиса, зарплаты, офис, связь": "إيجار المستودع والمكتب، الرواتب، المكتب، الاتصالات", "сохранить и пересчитать": "حفظ وإعادة الحساب", "сохранено": "تم الحفظ", "допущения сохранены": "تم حفظ الافتراضات", "за выбранный период нет отгрузок тканей — юнит-экономику не из чего считать. выберите другой период.": "لا توجد شحنات أقمشة في الفترة المختارة — لا يمكن حساب اقتصاديات الوحدة. اختر فترة أخرى.", "себестоимость условная": "التكلفة تقديرية", "у коллекций": "للمجموعات", "маржа по ним — оценка (−10% от прайса). заполните фабрику и доставку во вкладке «себестоимость», тогда цифры станут точными.": "الهامش لها تقديري (−10% من السعر). املأ المصنع والشحن في تبويب «التكلفة» لتصبح الأرقام دقيقة.", "из чего складывается метр": "مما يتكوّن المتر", "средний проданный метр за период: сколько уходит на фабрику и доставку контейнера, сколько получает менеджер и доставка до клиента и что остаётся компании.": "متوسط المتر المباع خلال الفترة: كم يذهب للمصنع وشحن الحاوية، وكم يحصل المندوب والتوصيل إلى العميل، وما يبقى للشركة.", "цена метра": "سعر المتر", "себестоимость (фабрика + доставка)": "التكلفة (المصنع + الشحن)", "процент менеджера": "نسبة المندوب", "доставка до клиента": "التوصيل إلى العميل", "вклад: остаётся компании": "المساهمة: ما يبقى للشركة", "с рулона": "من الرول", "с заказа": "من الطلب", "с клиента за период": "من العميل خلال الفترة", "заказов за период": "الطلبات خلال الفترة", "метров в заказе": "أمتار في الطلب", "заказов на клиента": "طلبات لكل عميل", "метров на клиента": "أمتار لكل عميل", "вклад": "المساهمة", "нет заказов": "لا توجد طلبات", "нет покупателей": "لا يوجد مشترون", "месяц и точка безубыточности": "الشهر ونقطة التعادل", "средний месяц выбранного периода": "متوسط شهر الفترة المختارة", "постоянные расходы — ваша оценка из «допущений».": "المصاريف الثابتة — تقديرك من «الافتراضات».", "продаём в месяц": "نبيع شهرياً", "выручка тканей в месяц": "إيرادات الأقمشة شهرياً", "вклад в месяц": "المساهمة شهرياً", "постоянные расходы": "المصاريف الثابتة", "прибыль в месяц (оценка)": "الربح الشهري (تقدير)", "безубыточность": "التعادل", "п.м. в месяц": "م شهرياً", "сейчас": "الآن", "вклад с метра не положительный — безубыточности нет: проверьте цены, себестоимость и допущения.": "المساهمة من المتر ليست موجبة — لا توجد نقطة تعادل: راجع الأسعار والتكلفة والافتراضات.", "впишите постоянные расходы в «допущениях» — покажу точку безубыточности.": "أدخل المصاريف الثابتة في «الافتراضات» لعرض نقطة التعادل.", "по коллекциям": "حسب المجموعات", "сколько каждая коллекция зарабатывает с метра. сверху — коллекции, которые приносят больше всего вклада за период.": "كم تربح كل مجموعة من المتر. في الأعلى — المجموعات الأكثر مساهمة خلال الفترة.", "цена $/п.м.": "السعر $/م", "себест. $/п.м.": "التكلفة $/م", "маржа $/п.м.": "الهامش $/م", "маржа %": "الهامش %", "вклад $/п.м.": "المساهمة $/م", "вклад всего": "إجمالي المساهمة", "условная": "تقديرية", "средняя по отгрузкам тканей": "المتوسط حسب شحنات الأقمشة", "себестоимость метра": "تكلفة المتر", "фабрика + доставка контейнера": "المصنع + شحن الحاوية", "маржа с метра": "الهامش من المتر", "вклад с метра": "المساهمة من المتر", "после процента менеджера и доставки": "بعد نسبة المندوب والتوصيل", "% цены": "% من السعر", "маржа минус процент менеджера и доставка до клиента. это то, что каждый проданный метр оставляет на аренду, зарплаты и прибыль.": "الهامش ناقص نسبة المندوب والتوصيل إلى العميل. هذا ما يتركه كل متر مباع للإيجار والرواتب والربح.", "точка безубыточности": "نقطة التعادل", "сколько метров в месяц нужно продать, чтобы вклад покрыл постоянные расходы.": "كم متراً يجب بيعها شهرياً لتغطي المساهمة المصاريف الثابتة.", "условная себестоимость": "التكلفة التقديرية", "если в «себестоимости» не заполнены фабрика и доставка, берётся оценка (−10% от прайса), и маржа по такой коллекции может быть неточной.": "إذا لم يُملأ المصنع والشحن في «التكلفة» تؤخذ قيمة تقديرية (−10% من السعر)، وقد يكون هامش هذه المجموعة غير دقيق."});   // 3.5: идеи и виды аналитики
 Object.assign(AR_DICT, {"разные контейнеры — возможен разнотон": "حاويات مختلفة — قد تختلف الدرجة", "разные контейнеры, возможен разнотон": "حاويات مختلفة، قد تختلف الدرجة", "провести отгрузку: разные контейнеры": "اعتماد الشحن: حاويات مختلفة", "проверьте оттенок или замените рулоны.": "تحقق من الدرجة أو استبدل الرولات.", "другой контейнер": "حاوية أخرى", "проверьте разнотон": "تحقق من اختلاف الدرجة", "другой контейнер — проверьте разнотон": "حاوية أخرى — تحقق من اختلاف الدرجة", "без контейнера": "بدون حاوية", "конт.": "حاوية", "можно заменить.": "يمكن الاستبدال.", "на складе ещё": "في المستودع أيضاً", "по контейнерам": "حسب الحاويات", "подсказка: какие рулоны взять (по возможности из одного контейнера)": "اقتراح: أي الرولات تأخذ (من حاوية واحدة قدر الإمكان)", "из одного контейнера не хватает — в подсказке несколько, возможен разнотон": "حاوية واحدة لا تكفي — الاقتراح من عدة حاويات، قد تختلف الدرجة"});   // 3.5.1: разные контейнеры
+Object.assign(AR_DICT, {"развернуть меню": "توسيع القائمة", "свернуть меню": "طي القائمة"});   // 3.6: меню-облако
 const CYR = /[А-Яа-яЁё]/;
 let AR_RE = null;
 function buildArRe() {
@@ -633,13 +735,17 @@ async function refresh() {
 
 /* ============ НАВИГАЦИЯ ============ */
 const NAV = [['home', 'home'], ['pipeline', 'funnel'], ['clients', 'users'], ['orders', 'list'], ['order', 'plus'], ['warehouse', 'box'], ['analytics', 'chart', 2], ['map', 'pin'], ['audit', 'log', 2], ['settings', 'settings', 1], ['library', 'book'], ['ideas', 'bulb'], ['profile', 'user']];   // 1 — админ, 2 — только Собственник/Инженер
+let navBadgeFor = () => '', navModeInit = false;
 function buildNav() {
+  if (!navModeInit) { navModeInit = true; let r = true; try { if (localStorage.getItem('rayes_rail') === '0') r = false; } catch (e) {} document.body.classList.toggle('rail', r); }   // 3.6: по умолчанию узкое меню-облако
   const items = isWh() ? NAV.filter(n => n[0] === 'warehouse' || n[0] === 'library' || n[0] === 'ideas' || n[0] === 'profile') : NAV.filter(n => !n[2] || (n[2] === 1 ? isAdmin() : isFull()));
   document.body.classList.toggle('role-wh', !!isWh());
   const badgeFor = k => k === 'home' ? ((S.work.tasks.length + S.work.toShip.length + (S.work.payConfirm || []).length + (S.work.retConfirm || []).length) || '') : k === 'warehouse' ? ((isWh() ? (S.queue || []).length + (S.reqQueue || []).length + (S.retQueue || []).length : (S.wh.alerts.low + S.wh.alerts.zero + (isAdmin() ? (S.reqQueue || []).length : 0))) || '') : '';
-  $q('#sidebar').innerHTML = `<div class="brand" style="padding:4px 8px 14px"><span class="brand-logo" role="img" aria-label="Rayes"></span><span class="brand-name">Rayes<small>Sofa Fabrics</small></span></div>` +
+  $q('#sidebar').innerHTML = `<div class="brand" style="padding:4px 8px 14px"><span class="brand-logo" role="img" aria-label="Rayes"></span><span class="brand-name">Rayes</span></div>` +
     navModel(badgeFor).map(navHtml).join('') +
-    `<div class="side-user"><div class="avatar">${esc(initials(S.user.name))}</div><div class="grow"><div style="font-weight:700">${esc(S.user.name)}</div><div class="muted sm-t">${S.user.title ? esc(S.user.title) : isAdmin() ? 'Администратор' : isWh() ? 'Склад' : 'Менеджер'}</div></div><button class="btn ghost sm" data-act="logout" title="Выйти">${ic('x')}</button></div>`;
+    `<button class="nav-i nav-mode" data-act="nav-mode" data-tip="${document.body.classList.contains('rail') ? 'Развернуть меню' : 'Свернуть меню'}" style="margin-top:auto">${ic('chev')}<span>Свернуть меню</span></button>` +
+    `<div class="side-user" style="margin-top:4px"><div class="avatar">${esc(initials(S.user.name))}</div><div class="grow"><div style="font-weight:700">${esc(S.user.name)}</div><div class="muted sm-t">${S.user.title ? esc(S.user.title) : isAdmin() ? 'Администратор' : isWh() ? 'Склад' : 'Менеджер'}</div></div><button class="btn ghost sm" data-act="logout" title="Выйти">${ic('x')}</button></div>`;
+  navBadgeFor = badgeFor;
   $q('#bottomnav').innerHTML = items.map(n => `<button class="${S.page === n[0] ? 'on' : ''}" data-act="nav" data-p="${n[0]}">${ic(n[1])}<span>${esc(t(n[0]))}</span></button>`).join('');
   $('[data-act="menu-new"]').innerHTML = `${ic('plus')} ${t('create')}`;
   drawSysBanner();
@@ -662,10 +768,10 @@ function navModel(badgeFor) {
 }
 function navActive(it) { return S.page === it.p && (!it.tab || (it.kind === 'wh' ? S.whTab : S.setTab) === it.tab); }
 function navHtml(n) {
-  if (!n.g) return `<button class="nav-i ${navActive(n) ? 'on' : ''}" data-act="nav" data-p="${n.p}">${ic(n.icon)}<span>${esc(n.label)}</span>${n.badge ? `<span class="cnt">${n.badge}</span>` : ''}</button>`;
+  if (!n.g) return `<button class="nav-i ${navActive(n) ? 'on' : ''}" data-act="nav" data-p="${n.p}" data-tip="${esc(n.label)}">${ic(n.icon)}<span>${esc(n.label)}</span>${n.badge ? `<span class="cnt">${n.badge}</span>` : ''}</button>`;
   const on = n.items.some(navActive), open = on || NAV_OPEN[n.g] === true || (NAV_OPEN[n.g] === undefined && (n.g === 'sales' || (isWh() && n.g === 'wh')));
   const sum = n.items.reduce((s, x) => s + (Number(x.badge) || 0), 0);
-  return `<div class="nav-g ${open ? 'open' : ''}"><button class="nav-i nav-gh ${on ? 'has-on' : ''}" data-act="nav-grp" data-g="${n.g}" aria-expanded="${open}">${ic(n.icon)}<span>${esc(n.label)}</span>${!open && sum ? `<span class="cnt">${sum}</span>` : ''}<span class="chev">${ic('chev')}</span></button>
+  return `<div class="nav-g ${open ? 'open' : ''}"><button class="nav-i nav-gh ${on ? 'has-on' : ''}" data-act="nav-grp" data-g="${n.g}" aria-expanded="${open}" data-tip="${esc(n.label)}">${ic(n.icon)}<span>${esc(n.label)}</span>${!open && sum ? `<span class="cnt">${sum}</span>` : ''}<span class="chev">${ic('chev')}</span></button>
     <div class="nav-sub">${n.items.map(x => `<button class="nav-s ${navActive(x) ? 'on' : ''}" data-act="nav" data-p="${x.p}"${x.tab ? ` data-tab="${x.tab}" data-kind="${x.kind}"` : ''}><span>${esc(x.label)}</span>${x.badge ? `<span class="cnt">${x.badge}</span>` : ''}</button>`).join('')}</div></div>`;
 }
 function drawSysBanner() {
@@ -750,12 +856,30 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { const m = $$('.modal-bg').pop(); if (m && !m.dataset.locked) m.remove(); }
 });
 A.nav = el => {
+  closeNavFly();
   const p = el.dataset.p, tab = el.dataset.tab;
   if (tab && el.dataset.kind === 'wh') { S.whTab = tab; if (tab !== 'ship') S.pick = null; }
   if (tab && el.dataset.kind === 'set') S.setTab = tab;
   if (p === 'order') go('order', {clientId: '', opId: '', rows: null}); else go(p);
 };
+// 3.6: в узком меню группа открывает всплывающий список рядом с меню
+function closeNavFly() { const f = $q('#nav-fly'); if (f) f.remove(); $$('.fly-open').forEach(b => b.classList.remove('fly-open')); }
+function openNavFly(btn, g) {
+  const was = btn.classList.contains('fly-open'); closeNavFly(); if (was) return;
+  const n = navModel(navBadgeFor).find(x => x.g === g); if (!n) return;
+  const f = document.createElement('div'); f.id = 'nav-fly'; f.className = 'nav-fly';
+  f.innerHTML = `<div class="nav-fly-h">${esc(n.label)}</div>` + n.items.map(x => `<button class="nav-s ${navActive(x) ? 'on' : ''}" data-act="nav" data-p="${x.p}"${x.tab ? ` data-tab="${x.tab}" data-kind="${x.kind}"` : ''}><span>${esc(x.label)}</span>${x.badge ? `<span class="cnt">${x.badge}</span>` : ''}</button>`).join('');
+  document.body.appendChild(f);
+  const r = btn.getBoundingClientRect(), sb = $q('#sidebar').getBoundingClientRect();
+  f.style.top = Math.max(12, Math.min(r.top - 8, innerHeight - f.offsetHeight - 12)) + 'px';
+  if (document.documentElement.dir === 'rtl') f.style.right = (innerWidth - sb.left + 12) + 'px'; else f.style.left = (sb.right + 12) + 'px';
+  btn.classList.add('fly-open');
+}
+document.addEventListener('mousedown', e => { if (!e.target.closest('#nav-fly') && !e.target.closest('[data-act="nav-grp"]')) closeNavFly(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNavFly(); });
+A['nav-mode'] = () => { const r = !document.body.classList.contains('rail'); document.body.classList.toggle('rail', r); try { localStorage.setItem('rayes_rail', r ? '1' : '0'); } catch (e) {} closeNavFly(); buildNav(); };
 A['nav-grp'] = el => {
+  if (document.body.classList.contains('rail')) { openNavFly(el, el.dataset.g); return; }
   const g = el.dataset.g, box = el.closest('.nav-g'), open = !box.classList.contains('open');
   box.classList.toggle('open', open); el.setAttribute('aria-expanded', open);
   NAV_OPEN[g] = open; try { localStorage.setItem('rayes_nav', JSON.stringify(NAV_OPEN)); } catch (e) {}
@@ -925,6 +1049,9 @@ function openLogModal(clientId) {
 }
 
 /* ---------- ВОРОНКА ---------- */
+// 3.6: цвета колонок как на доске «Saved for later»: просрочено — персик, сегодня — мята, дальше — салатовый, голубой, песочный
+const KAN_DAYS = ['var(--lime)', 'var(--sky)', 'var(--sand)', 'var(--mint-2)', 'var(--peach-2)'];
+const kanColor = (key, i) => key === 'late' ? 'var(--peach)' : key === 'later' ? 'var(--sky)' : key === 'none' ? '#E6ECE9' : i === 1 ? 'var(--mint)' : KAN_DAYS[(i - 2) % KAN_DAYS.length];
 PAGES.pipeline = v => {
   const td = S.today || iso();
   let list = S.clients.filter(c => c.clientClass !== 'Закрылся' && (!S.pipeMgr || c.manager === S.pipeMgr));
@@ -938,11 +1065,12 @@ PAGES.pipeline = v => {
   const mgrs = [...new Set(S.clients.map(c => c.manager))];
   v.innerHTML = `<div class="page-head"><div><h1>Воронка звонков</h1><div class="muted">Перетащите карточку на другой день, чтобы перенести звонок</div></div>
     <div class="row">${isAdmin() ? `<select id="pipe-mgr" style="width:180px"><option value="">Все менеджеры</option>${mgrs.map(m => `<option ${m === S.pipeMgr ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select>` : ''}<button class="btn" data-act="new-client">${ic('plus')} Клиент</button></div></div>
-    <div class="kanban">${cols.map(c => `<div class="kcol" data-drop="${c.drop === null ? '__x' : esc(c.drop)}"><div class="kcol-h"><div><b>${esc(c.title)}</b> <span class="muted sm-t">${esc(c.sub)}</span></div>${badge(c.items.length, c.key === 'late' && c.items.length ? 'b-red' : 'b-gray')}</div>
+    <div class="kanban">${cols.map((c, ci) => `<div class="kcol" style="--kc:${kanColor(c.key, ci)}" data-drop="${c.drop === null ? '__x' : esc(c.drop)}"><div class="kcol-h"><span class="kchip">${esc(c.title)}${c.sub ? ` <small>${esc(c.sub)}</small>` : ''}</span><span class="kcnt ${c.items.length ? '' : 'zero'}">${c.items.length}</span></div>
       ${c.items.slice(0, 40).map(k => `<div class="kcard ${k.nextCall && k.nextCall < td ? 'late' : k.nextCall === td ? 'today' : ''} ${k.overdue > 0 ? 'debt' : ''}" draggable="true" data-act="open-client" data-id="${esc(k.id)}">
-        <div style="font-weight:700">${esc(k.name)}</div><div class="muted sm-t">${esc(k.city || '—')} · ${esc(k.phone)}</div>
+        <div class="kc-top"><span class="kc-ico">${esc(initials(k.name))}</span><span class="kc-name">${esc(k.name)}</span>${k.overdue > 0 ? '<span class="kc-tag">долг</span>' : k.nextCall && k.nextCall < td ? '<span class="kc-tag">просрочен</span>' : ''}</div>
+        <div class="kc-body"><div class="muted sm-t">${esc(k.city || '—')} · ${esc(k.phone)}</div>
         <div class="row" style="margin-top:6px">${classBadge(k.clientClass)} ${k.stage !== 'Клиент' ? badge(k.stage, 'b-blue') : ''} ${k.sleeping ? badge('спит ' + k.daysSince + ' дн.', 'b-amber') : ''}</div>
-        <div class="row" style="margin-top:6px;justify-content:space-between"><span>${balHtml(k.balance)}</span><span class="row"><a class="btn ghost sm" href="tel:+${esc(digits(k.phone))}" onclick="event.stopPropagation()">${ic('phone')}</a><button class="btn ghost sm" data-act="log-call" data-id="${esc(k.id)}">${ic('check')}</button></span></div></div>`).join('')}
+        <div class="row" style="margin-top:6px;justify-content:space-between"><span>${balHtml(k.balance)}</span><span class="row"><a class="btn ghost sm" href="tel:+${esc(digits(k.phone))}" onclick="event.stopPropagation()">${ic('phone')}</a><button class="btn ghost sm" data-act="log-call" data-id="${esc(k.id)}">${ic('check')}</button></span></div></div></div>`).join('')}
       ${c.items.length > 40 ? `<div class="muted sm-t">…и ещё ${c.items.length - 40}</div>` : ''}${!c.items.length ? '<div class="muted sm-t" style="padding:6px">—</div>' : ''}</div>`).join('')}</div>`;
   const sel = $('#pipe-mgr'); if (sel) sel.onchange = () => { S.pipeMgr = sel.value; render(); };
   let dragId = null;
@@ -1099,14 +1227,14 @@ A['client-order'] = () => go('order', {clientId: S.cd.id, opId: '', rows: null})
 
 function cdOverview(b, d) {
   const sm = d.summary, ag = sm.aging || {}, c = d.client;
-  const agRow = (k, l, col) => `<div style="background:${col};color:${col === '#E3DFD3' ? '#18181B' : '#fff'};padding:12px;border-radius:10px"><div style="font-size:11px;opacity:.85">${l}</div><div style="font-size:18px;font-weight:800">${usd((ag[k] || {}).amount)}</div><div style="font-size:11px;opacity:.8">счетов: ${(ag[k] || {}).count || 0}</div></div>`;
+  const agRow = (k, l, col) => `<div style="background:${col};color:${col === 'rgba(16,35,31,.08)' ? '#18181B' : '#fff'};padding:12px;border-radius:10px"><div style="font-size:11px;opacity:.85">${l}</div><div style="font-size:18px;font-weight:800">${usd((ag[k] || {}).amount)}</div><div style="font-size:11px;opacity:.8">счетов: ${(ag[k] || {}).count || 0}</div></div>`;
   const last = d.orders.filter(o => o.status !== 'Отменён').slice(0, 5);
   const ex = d.expect || {buckets: {}, conf: 0, req: 0, advance: 0}, eb = ex.buckets || {};
   const exT = (l, v, alert) => `<div class="tile ${alert && v > 0.005 ? 'alert' : ''}"><div class="l">${l}</div><div class="v ${alert && v > 0.005 ? 'neg' : ''}" style="font-size:18px">${usd(v)}</div></div>`;
   const exCard = `<div class="card"><div class="card-h"><h3>Ожидаемые поступления и долги</h3><div class="row"><button class="btn ghost sm" data-act="promise-add">${ic('plus')} Обещание оплаты</button>${sm.debt > 0.005 ? `<button class="btn warn sm" data-act="remind-open">${ic('chat')} Напомнить о долге</button>` : ''}<button class="btn ghost sm" data-act="print-open" data-k="EXPECT">${ic('print')} Ожидаемые</button><button class="btn ghost sm" data-act="print-open" data-k="DEBT">${ic('print')} Долги</button><button class="btn ghost sm" data-act="print-open" data-k="MOVE">${ic('print')} Приход/расход</button></div></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">${exT('Просрочено', eb.overdue || 0, true)}${exT('В течение 7 дн.', eb.d0_7 || 0)}${exT('8–14 дн.', eb.d8_14 || 0)}${exT('15–30 дн.', eb.d15_30 || 0)}${exT('Позже', eb.later || 0)}${exT('После отгрузки (резервы и заявки)', (ex.conf || 0) + (ex.req || 0))}</div>
     <div class="muted sm-t" style="margin-top:8px">${ex.next ? `Ближайшее поступление: <b>${esc(ex.next.docNo)}</b> — ${usd(ex.next.amount)} ${ex.next.dueIn < 0 ? `<span class="neg">(просрочено ${-ex.next.dueIn} дн.)</span>` : `до ${dfmt(ex.next.due)}`}` : 'Неоплаченных отгрузок нет'}${ex.advance > 0.005 ? ` · аванс клиента ${usd(ex.advance)}` : ''}. Срок поступления — срок оплаты накладной (отгрузка + отсрочка).</div>${promisesBlock(d)}</div>`;
-  b.innerHTML = `<div class="grid2"><div class="card"><div class="card-h"><h3>Структура долга по срокам</h3></div><div class="grid4" style="grid-template-columns:repeat(4,1fr)">${agRow('d0_7', '0–7 дн.', '#1E2022')}${agRow('d8_14', '8–14 дн.', '#44403C')}${agRow('d15_30', '15–30 дн.', '#E3DFD3')}${agRow('d30_plus', '31+ дн.', '#9E3B24')}</div><div class="muted sm-t" style="margin-top:8px">Оплаты закрывают самые старые накладные (FIFO).${sm.unconfirmed > 0.005 ? ` <b>В расчёте учтены неподтверждённые оплаты: ${usd(sm.unconfirmed)}.</b>` : ''}${sm.pendingReturns > 0.005 ? ` Возвраты на ${usd(sm.pendingReturns)} ждут подтверждения — в долг ещё не зачтены.` : ''}</div></div>
+  b.innerHTML = `<div class="grid2"><div class="card"><div class="card-h"><h3>Структура долга по срокам</h3></div><div class="grid4" style="grid-template-columns:repeat(4,1fr)">${agRow('d0_7', '0–7 дн.', '#12332C')}${agRow('d8_14', '8–14 дн.', '#44403C')}${agRow('d15_30', '15–30 дн.', 'rgba(16,35,31,.08)')}${agRow('d30_plus', '31+ дн.', '#E58A5A')}</div><div class="muted sm-t" style="margin-top:8px">Оплаты закрывают самые старые накладные (FIFO).${sm.unconfirmed > 0.005 ? ` <b>В расчёте учтены неподтверждённые оплаты: ${usd(sm.unconfirmed)}.</b>` : ''}${sm.pendingReturns > 0.005 ? ` Возвраты на ${usd(sm.pendingReturns)} ждут подтверждения — в долг ещё не зачтены.` : ''}</div></div>
     <div class="card"><div class="card-h"><h3>Заметки</h3><button class="btn ghost sm" data-act="cd-tab" data-tab="profile">${ic('edit')} Изменить</button></div><div style="white-space:pre-line">${esc(c.notes) || '<span class="muted">Заметок нет</span>'}</div><div class="muted sm-t" style="margin-top:10px">Следующий звонок: <b>${dfmt(c.nextCall)}</b> · последний контакт: ${dfmt(c.lastContact)}</div></div></div>
     ${exCard}
     <div class="card"><div class="card-h"><h3>Последние заказы</h3><button class="btn ghost sm" data-act="cd-tab" data-tab="orders">Все заказы</button></div>${last.length ? `<div class="tw"><table><tbody>${last.map(o => `<tr><td>${esc(o.docNo)}</td><td>${dfmt(o.date)}</td><td>${statusBadge(o.status)}</td><td class="num">${usd(o.total)}</td><td class="num">${o.outstanding > 0.005 ? `<span class="neg">долг ${usd(o.outstanding)}</span>` : o.status === 'Отгружен' ? badge('оплачен', 'b-green') : ''}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Заказов ещё нет</div>'}</div>`;
@@ -2287,7 +2415,7 @@ async function drawAnalytics(r) {
   const hotCard = `<div class="card"><div class="card-h"><h3>Крупнейшие сделки</h3></div>${hint('Шесть самых крупных отгрузок периода. Нажмите на карточку, чтобы открыть клиента.')}${hot ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">${hot}</div>` : '<div class="empty">За период отгрузок нет</div>'}</div>`;
   const mgrChartCard = `<div class="card"><div class="card-h"><h3>Выручка и маржа по менеджерам</h3></div><div class="chart-box" style="height:230px"><canvas id="c-mgr"></canvas></div></div>`;
   const fabChartCard = `<div class="card"><div class="card-h"><h3>Коллекции по выручке</h3></div><div class="chart-box" style="height:230px"><canvas id="c-fab"></canvas></div></div>`;
-  const agingCard = `<div class="card"><div class="card-h"><h3>Дебиторка по срокам (FIFO)</h3></div>${hint('Сколько денег должны клиенты и сколько дней прошло с отгрузки: чем правее, тем опаснее.')}<div class="grid4">${agT('d0_7', '0–7 дн.', '#1E2022', '#fff')}${agT('d8_14', '8–14 дн.', '#44403C', '#fff')}${agT('d15_30', '15–30 дн.', '#E3DFD3', '#18181B')}${agT('d30_plus', '31+ дн.', '#9E3B24', '#fff')}</div></div>`;
+  const agingCard = `<div class="card"><div class="card-h"><h3>Дебиторка по срокам (FIFO)</h3></div>${hint('Сколько денег должны клиенты и сколько дней прошло с отгрузки: чем правее, тем опаснее.')}<div class="grid4">${agT('d0_7', '0–7 дн.', '#12332C', '#fff')}${agT('d8_14', '8–14 дн.', '#44403C', '#fff')}${agT('d15_30', '15–30 дн.', 'rgba(16,35,31,.08)', '#18181B')}${agT('d30_plus', '31+ дн.', '#E58A5A', '#fff')}</div></div>`;
   const rfmCard = `<div class="card"><div class="card-h"><h3>Сегменты клиентов (RFM)</h3></div>${hint('Группы по давности и частоте покупок. Подробности — в глоссарии внизу.')}<div class="grid3" style="grid-template-columns:repeat(3,1fr);gap:8px">${Object.entries(r.rfm).map(([k, n]) => `<div class="tile" style="padding:10px 12px"><div class="l">${k}</div><div class="v" style="font-size:20px">${n}</div></div>`).join('')}</div></div>`;
   const mgrTableCard = `<div class="card"><div class="card-h"><h3>Менеджеры: эффективность и рекомендации</h3></div>${hint('KPI — выполнение доли плана менеджером; рекомендация формируется автоматически по марже, среднему чеку и спящим клиентам.')}<div class="tw"><table><thead><tr><th>Менеджер</th><th class="num">Клиентов</th><th class="num">Заказов</th><th class="num">Объём</th><th class="num">Выручка</th><th class="num">Маржа</th><th class="num">%</th><th class="num">Ср. чек</th><th>KPI</th><th>Рекомендация</th></tr></thead><tbody>${r.managers.map(m => `<tr><td><b>${esc(m.manager)}</b></td><td class="num">${m.totalClients}</td><td class="num">${m.orders}</td><td class="num">${m.meters} п.м.</td><td class="num">${usd(m.revenue)}<div class="muted sm-t">кэш ${usd(m.cash)} · б/н ${usd(m.cashless)}</div></td><td class="num pos">${usd(m.margin)}</td><td class="num">${badge(m.marginPct + '%', m.marginPct >= 14 ? 'b-green' : m.marginPct >= 10.5 ? 'b-blue' : 'b-amber')}</td><td class="num">${usd(m.aov)}</td><td style="min-width:90px"><b class="sm-t">${m.kpi}%</b><div class="bar"><i style="width:${m.kpi}%"></i></div></td><td class="sm-t" style="max-width:300px">${esc(m.recommendation)}</td></tr>`).join('') || '<tr><td colspan="10" class="empty">Нет данных</td></tr>'}</tbody></table></div></div>`;
   const abcCard = `<div class="card"><div class="card-h"><h3>ABC-анализ тканей</h3></div>${hint('A — главные по выручке ткани (80%), C — хвост.')}<div class="tw"><table><thead><tr><th>Коллекция</th><th class="num">Выручка</th><th class="num">Маржа</th><th>ABC</th></tr></thead><tbody>${r.topFabrics.map(f => `<tr><td>${esc(f.name)}<div class="muted sm-t">${f.meters} п.м. (${f.rolls} рул.)</div></td><td class="num">${usd(f.revenue)}</td><td class="num">${usd(f.margin)}</td><td>${badge(f.abc, f.abc === 'A' ? 'b-green' : f.abc === 'B' ? 'b-blue' : 'b-gray')}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">Нет данных</td></tr>'}</tbody></table></div></div>`;
@@ -2348,18 +2476,18 @@ async function drawAnalytics(r) {
   await ensureChart();
   if (tok !== anDrawTok || S.page !== 'analytics' || !$('#an-body')) return;
   if (typeof Chart === 'undefined') { $$('.chart-box').forEach(bx => { bx.innerHTML = '<div class="empty">Графики не загрузились (нет доступа к cdn). Таблицы ниже работают.</div>'; }); return; }
-  const lc = r.lineChart, grid = {color: '#E3DFD3'};
-  if ($('#c-line')) charts.line = new Chart($('#c-line'), {type: 'line', data: {labels: lc.labels.map(dfmt), datasets: [{label: trs('Выручка $'), data: lc.values, borderColor: '#9E3B24', backgroundColor: 'rgba(158,59,36,.1)', fill: true, tension: .35, pointRadius: 3}, {label: trs('Маржа $'), data: lc.marginValues, borderColor: '#2E5A4C', tension: .35, pointRadius: 3}, {label: trs('Ориентир / день'), data: lc.labels.map(() => lc.target), borderColor: '#615C52', borderDash: [6, 6], pointRadius: 0}]}, options: {responsive: true, maintainAspectRatio: false, scales: {y: {grid}}}});
-  if ($('#c-mgr')) charts.mgr = new Chart($('#c-mgr'), {type: 'bar', data: {labels: r.managers.map(m => m.manager), datasets: [{label: trs('Выручка $'), data: r.managers.map(m => m.revenue), backgroundColor: '#1E2022', borderRadius: 6}, {label: trs('Маржа $'), data: r.managers.map(m => m.margin), backgroundColor: '#2E5A4C', borderRadius: 6}]}, options: {responsive: true, maintainAspectRatio: false, scales: {y: {grid}}}});
+  const lc = r.lineChart, grid = {color: 'rgba(16,35,31,.08)'};
+  if ($('#c-line')) charts.line = new Chart($('#c-line'), {type: 'line', data: {labels: lc.labels.map(dfmt), datasets: [{label: trs('Выручка $'), data: lc.values, borderColor: '#E58A5A', backgroundColor: 'rgba(158,59,36,.1)', fill: true, tension: .35, pointRadius: 3}, {label: trs('Маржа $'), data: lc.marginValues, borderColor: '#2FA07F', tension: .35, pointRadius: 3}, {label: trs('Ориентир / день'), data: lc.labels.map(() => lc.target), borderColor: '#667B75', borderDash: [6, 6], pointRadius: 0}]}, options: {responsive: true, maintainAspectRatio: false, scales: {y: {grid}}}});
+  if ($('#c-mgr')) charts.mgr = new Chart($('#c-mgr'), {type: 'bar', data: {labels: r.managers.map(m => m.manager), datasets: [{label: trs('Выручка $'), data: r.managers.map(m => m.revenue), backgroundColor: '#12332C', borderRadius: 6}, {label: trs('Маржа $'), data: r.managers.map(m => m.margin), backgroundColor: '#2FA07F', borderRadius: 6}]}, options: {responsive: true, maintainAspectRatio: false, scales: {y: {grid}}}});
   if (has && $('#c-month')) {
     const mo = x.monthly, mnames = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
-    charts.month = new Chart($('#c-month'), {type: 'bar', data: {labels: mo.map(m => trs(mnames[+m.key.slice(5, 7) - 1]) + ' ' + m.key.slice(2, 4)), datasets: [{label: trs('Выручка $'), data: mo.map(m => m.revenue), backgroundColor: '#1E2022', borderRadius: 6}, {label: trs('Маржа $'), data: mo.map(m => m.margin), backgroundColor: '#2E5A4C', borderRadius: 6}, {type: 'line', label: trs('Оплаты $'), data: mo.map(m => m.collected), borderColor: '#9E3B24', tension: .3, pointRadius: 3}]}, options: {responsive: true, maintainAspectRatio: false, scales: {y: {grid}}}});
+    charts.month = new Chart($('#c-month'), {type: 'bar', data: {labels: mo.map(m => trs(mnames[+m.key.slice(5, 7) - 1]) + ' ' + m.key.slice(2, 4)), datasets: [{label: trs('Выручка $'), data: mo.map(m => m.revenue), backgroundColor: '#12332C', borderRadius: 6}, {label: trs('Маржа $'), data: mo.map(m => m.margin), backgroundColor: '#2FA07F', borderRadius: 6}, {type: 'line', label: trs('Оплаты $'), data: mo.map(m => m.collected), borderColor: '#E58A5A', tension: .3, pointRadius: 3}]}, options: {responsive: true, maintainAspectRatio: false, scales: {y: {grid}}}});
   }
   const tf = r.topFabrics.slice(0, 7);
-  if ($('#c-fab')) charts.fab = new Chart($('#c-fab'), {type: 'doughnut', data: {labels: tf.length ? tf.map(f => f.name) : [trs('Нет продаж')], datasets: [{data: tf.length ? tf.map(f => f.revenue) : [1], backgroundColor: ['#1E2022', '#2E5A4C', '#9E3B24', '#F2D06B', '#CFE3DC', '#52525B', '#A1A1AA']}]}, options: {responsive: true, maintainAspectRatio: false, cutout: '62%'}});
+  if ($('#c-fab')) charts.fab = new Chart($('#c-fab'), {type: 'doughnut', data: {labels: tf.length ? tf.map(f => f.name) : [trs('Нет продаж')], datasets: [{data: tf.length ? tf.map(f => f.revenue) : [1], backgroundColor: ['#12332C', '#2FA07F', '#E58A5A', '#F2B544', '#D3F4E6', '#52525B', '#A1A1AA']}]}, options: {responsive: true, maintainAspectRatio: false, cutout: '62%'}});
   if ($('#c-unit') && r.unit) {
     const rows = r.unit.byCollection || [];
-    charts.unit = new Chart($('#c-unit'), {type: 'bar', data: {labels: rows.map(z => z.name), datasets: [{label: trs('Маржа $/п.м.'), data: rows.map(z => z.marginM), backgroundColor: '#2E5A4C', borderRadius: 6}, {label: trs('Вклад $/п.м.'), data: rows.map(z => z.contribM), backgroundColor: '#1E2022', borderRadius: 6}]}, options: {indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: {x: {grid}}}});
+    charts.unit = new Chart($('#c-unit'), {type: 'bar', data: {labels: rows.map(z => z.name), datasets: [{label: trs('Маржа $/п.м.'), data: rows.map(z => z.marginM), backgroundColor: '#2FA07F', borderRadius: 6}, {label: trs('Вклад $/п.м.'), data: rows.map(z => z.contribM), backgroundColor: '#12332C', borderRadius: 6}]}, options: {indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: {x: {grid}}}});
   }
 }
 // Юнит-экономика: метр → рулон → заказ → клиент → месяц. Допущения (процент, доставка, постоянные) — до модуля расходов.
@@ -2408,7 +2536,7 @@ function unitHtml(u, hint, tile) {
 const g2u = (a, b) => `<div class="grid2">${a}${b}</div>`;
 
 /* ---------- КАРТА КЛИЕНТОВ ---------- */
-const GEO_COL = {active: '#2E5A4C', sleep: '#D49A1A', debt: '#B3261E', lead: '#27408B'};
+const GEO_COL = {active: '#2FA07F', sleep: '#D49A1A', debt: '#B3261E', lead: '#27408B'};
 const GEO_LBL = {active: 'Активные', sleep: 'Спящие', debt: 'С просрочкой', lead: 'Без заказов'};
 const geoKind = c => c.overdue > 0 ? 'debt' : c.sleeping ? 'sleep' : (c.orders > 0 ? 'active' : 'lead');
 let leafMap = null, leafLayer = null;
